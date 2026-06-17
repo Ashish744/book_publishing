@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us — Stackly Press</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-hero {
+      min-height: 60vh;
+      padding-top: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--off-white) 0%, var(--parchment) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(200,146,42,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      top: -10%;
+      right: -5%;
+      animation: float-bg 15s ease-in-out infinite;
+    }
+
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(200,146,42,0.06) 0%, transparent 70%);
+      border-radius: 50%;
+      bottom: -5%;
+      left: 5%;
+      animation: float-bg 12s ease-in-out infinite reverse;
+    }
+
+    @keyframes float-bg {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(20px, -30px); }
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 700px;
+      padding: 2rem;
+    }
+
+    .page-hero-content h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 1rem;
+      letter-spacing: -0.03em;
+      animation: fadeUp 0.8s 0.2s both;
+    }
+
+    .page-hero-content p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      animation: fadeUp 0.8s 0.4s both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Back to Top -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ══ NAVBAR ══ -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-img-box"><img src="logo (1).webp" alt="Stackly" Press Logo"></div>
+    <div>
+      <span class="logo-text">Stackly Press</span>
+      <span class="logo-sub">Book Publishing</span>
+    </div>
+  </a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html#hero">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="login.html" class="btn-login">Login</a></li>
+  </ul>
+
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══ PAGE HERO ══ -->
+<div class="page-hero">
+  <div class="page-hero-content">
+    <h1>Our <em style="color: var(--gold); font-style: italic;">Story</em></h1>
+    <p>Discover how Folio Press has been crafting literary legacies and supporting authors for over three decades.</p>
+  </div>
+</div>
+
+<!-- ══ ABOUT SECTION ══ -->
+<section id="about">
+  <div class="about-image-area reveal-left">
+    <div class="about-accent-line"></div>
+    <div class="about-img-main">
+      <img src="webp2.avif" alt="About Folio Press" style="width: 100%; height: 100%; object-fit: cover;">
+    </div>
+    <div class="about-badge">
+      <strong>35+</strong>
+      <span>Years of<br>Excellence</span>
+    </div>
+  </div>
+
+  <div class="about-content reveal-right">
+    <p class="section-eyebrow">About Us</p>
+    <h2 class="section-heading">Crafting <em>Literary</em><br>Legacies Since 1989</h2>
+    <p class="section-sub">
+      Folio Press is an independent publishing house dedicated to amplifying authentic voices. We believe every author deserves a thoughtful partner who champions their vision from first draft to final print.
+    </p>
+    <div class="about-features">
+      <div class="feature-row">
+        <div class="feature-icon">✍️</div>
+        <div class="feature-text">
+          <strong>Expert Editorial Team</strong>
+          <p>Award-winning editors with decades of experience across all genres, from literary fiction to non-fiction.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-icon">🎨</div>
+        <div class="feature-text">
+          <strong>Bespoke Cover Design</strong>
+          <p>Our in-house designers craft covers that captivate readers and honour each story's unique character.</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-icon">🌍</div>
+        <div class="feature-text">
+          <strong>Global Distribution Network</strong>
+          <p>Reach readers across 60+ countries through our distribution partnerships with major retailers worldwide.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section id="testimonials">
+  <div class="testimonials-header reveal">
+    <p class="section-eyebrow">Author Voices</p>
+    <h2 class="section-heading" style="color:var(--cream)">What Authors <em>Say</em></h2>
+    <p class="section-sub">Real words from the writers we've had the privilege of publishing.</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal" style="transition-delay:0.05s">
+      <span class="quote-mark">"</span>
+      <p>Folio Press treated my debut novel with an extraordinary level of care and attention. The editorial process was transformative — my manuscript became so much richer while remaining completely my own.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">EM</div>
+        <div class="author-info">
+          <strong>Eleanor Marsh</strong>
+          <span>Author of The Gilded Page</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal" style="transition-delay:0.1s">
+      <span class="quote-mark">"</span>
+      <p>I had pitched to a dozen publishers before Folio. The difference was immediate — they actually read my manuscript, understood what I was doing, and believed in it wholeheartedly.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">JO</div>
+        <div class="author-info">
+          <strong>James Okafor</strong>
+          <span>Author of Into the Wild Ink</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal" style="transition-delay:0.15s">
+      <span class="quote-mark">"</span>
+      <p>The marketing team at Folio Press is genuinely exceptional. My book reached audiences I never imagined possible. Six months after launch, I'm still seeing new readers discover it every week.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">PN</div>
+        <div class="author-info">
+          <strong>Priya Nair</strong>
+          <span>Author of Dark Horizons</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROCESS SECTION ══ -->
+<section id="process">
+  <div class="process-header reveal">
+    <p class="section-eyebrow">How It Works</p>
+    <h2 class="section-heading">Your Publishing <em>Journey</em></h2>
+    <p class="section-sub" style="margin:1rem auto 0;text-align:center;">A clear, guided path from your first page to the hands of your readers.</p>
+  </div>
+
+  <div class="process-timeline">
+    <div class="process-line"></div>
+    <div class="process-step reveal">
+      <div class="step-content">
+        <h3>Submit Your Manuscript</h3>
+        <p>Share your work through our secure online portal. Our acquisitions team reviews all submissions within 6 weeks.</p>
+      </div>
+      <div class="step-node">1</div>
+      <div class="step-spacer"></div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-spacer"></div>
+      <div class="step-node">2</div>
+      <div class="step-content">
+        <h3>Editorial Assessment</h3>
+        <p>Our editors provide a detailed assessment, and if we believe in your work, we extend a publishing offer.</p>
+      </div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-content">
+        <h3>Development & Design</h3>
+        <p>We work closely with you to refine your manuscript, design your cover, and prepare the interior layout.</p>
+      </div>
+      <div class="step-node">3</div>
+      <div class="step-spacer"></div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-spacer"></div>
+      <div class="step-node">4</div>
+      <div class="step-content">
+        <h3>Launch & Distribution</h3>
+        <p>We orchestrate a strategic launch campaign and distribute your book to retailers and libraries worldwide.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-brand-link">
+        <span class="logo-text" style="font-family:var(--font-display)">Stackly Press</span>
+      </a>
+      <p>An independent publishing house dedicated to amplifying authentic voices and crafting literary legacies since 1989. Stories matter — let us help yours be heard.</p>
+      <div class="footer-socials">
+        <a href="404.html" class="social-btn" title="Twitter/X">𝕏</a>
+        <a href="404.html" class="social-btn" title="Instagram">◉</a>
+        <a href="404.html" class="social-btn" title="Facebook">f</a>
+        <a href="404.html" class="social-btn" title="LinkedIn">in</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="404.html">Our Team</a></li>
+        <li><a href="404.html">News & Press</a></li>
+        <li><a href="404.html">Careers</a></li>
+        <li><a href="404.html">Awards</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="404.html">Editing</a></li>
+        <li><a href="404.html">Cover Design</a></li>
+        <li><a href="404.html">Distribution</a></li>
+        <li><a href="404.html">Marketing</a></li>
+        <li><a href="404.html">Audiobooks</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col footer-newsletter">
+      <h4>Newsletter</h4>
+      <p>Stay updated with our latest publications, author events, and submission windows.</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Your email" required />
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 Folio Press. All rights reserved.</span>
+    <div class="footer-bottom-links">
+      <a href="404.html">Privacy Policy</a>
+      <a href="404.html">Terms of Use</a>
+      <a href="404.html">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

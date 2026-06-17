@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Services — Stackly Press</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-hero {
+      min-height: 60vh;
+      padding-top: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--off-white) 0%, var(--parchment) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(200,146,42,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      top: -10%;
+      right: -5%;
+      animation: float-bg 15s ease-in-out infinite;
+    }
+
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(200,146,42,0.06) 0%, transparent 70%);
+      border-radius: 50%;
+      bottom: -5%;
+      left: 5%;
+      animation: float-bg 12s ease-in-out infinite reverse;
+    }
+
+    @keyframes float-bg {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(20px, -30px); }
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 700px;
+      padding: 2rem;
+    }
+
+    .page-hero-content h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 1rem;
+      letter-spacing: -0.03em;
+      animation: fadeUp 0.8s 0.2s both;
+    }
+
+    .page-hero-content p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      animation: fadeUp 0.8s 0.4s both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Back to Top -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ══ NAVBAR ══ -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-img-box"><img src="logo (1).webp" alt="Stackly Press Logo"></div>
+    <div>
+      <span class="logo-text">Stackly Press</span>
+      <span class="logo-sub">Book Publishing</span>
+    </div>
+  </a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html#hero">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="login.html" class="btn-login">Login</a></li>
+  </ul>
+
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══ PAGE HERO ══ -->
+<div class="page-hero">
+  <div class="page-hero-content">
+    <h1>What We <em style="color: var(--gold); font-style: italic;">Offer</em></h1>
+    <p>From manuscript to market — comprehensive publishing services designed for every author.</p>
+  </div>
+</div>
+
+<!-- ══ SERVICES SECTION ══ -->
+<section id="services">
+  <div class="services-header reveal">
+    <p class="section-eyebrow">Our Services</p>
+    <h2 class="section-heading" style="color:var(--cream)">Complete Publishing <em>Solutions</em></h2>
+    <p class="section-sub">From manuscript to market — we handle every step of the publishing journey with care and expertise.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal" style="transition-delay:0.05s">
+      <div class="service-num">01</div>
+      <span class="service-icon">📝</span>
+      <h3>Manuscript Evaluation</h3>
+      <p>Thorough review of your manuscript with detailed feedback on plot, pacing, character development, and market fit.</p>
+      <span class="service-tag">Editorial</span>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.1s">
+      <div class="service-num">02</div>
+      <span class="service-icon">✏️</span>
+      <h3>Developmental Editing</h3>
+      <p>Deep structural editing that shapes your story into its best possible form while preserving your unique voice.</p>
+      <span class="service-tag">Editing</span>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.15s">
+      <div class="service-num">03</div>
+      <span class="service-icon">🖼️</span>
+      <h3>Cover Design & Typeset</h3>
+      <p>Professional book cover design and interior typesetting that meets industry standards for both print and digital.</p>
+      <span class="service-tag">Design</span>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.2s">
+      <div class="service-num">04</div>
+      <span class="service-icon">📦</span>
+      <h3>Print & Digital Publishing</h3>
+      <p>Seamless production management for print runs, ebooks, and audiobooks with quality assurance at every stage.</p>
+      <span class="service-tag">Production</span>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.25s">
+      <div class="service-num">05</div>
+      <span class="service-icon">📣</span>
+      <h3>Marketing & PR</h3>
+      <p>Strategic book launch campaigns, media outreach, social content, and author brand building to maximise visibility.</p>
+      <span class="service-tag">Marketing</span>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.3s">
+      <div class="service-num">06</div>
+      <span class="service-icon">🌐</span>
+      <h3>Global Distribution</h3>
+      <p>Retail placement in major bookstores, online platforms, and libraries across 60+ countries worldwide.</p>
+      <span class="service-tag">Distribution</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURED BOOKS ══ -->
+<section id="books">
+  <div class="books-header reveal">
+    <p class="section-eyebrow">Our Catalogue</p>
+    <h2 class="section-heading">Recently <em>Published</em></h2>
+  </div>
+  <div class="books-grid">
+    <div class="book-card reveal" style="transition-delay:0.05s">
+      <div class="book-cover book-cover-1">
+        <img src="webp3.avif" alt="The Gilded Page Cover" style="width: 100%; height: 100%; object-fit: cover;">
+        <div class="book-cover-overlay"><span>View Details →</span></div>
+      </div>
+      <div class="book-info">
+        <h4>The Gilded Page</h4>
+        <p class="author">by Eleanor Marsh</p>
+        <span class="genre">Literary Fiction</span>
+      </div>
+    </div>
+    <div class="book-card reveal" style="transition-delay:0.1s">
+      <div class="book-cover book-cover-2">
+        <img src="webp4.avif" alt="Into the Wild Ink Cover" style="width: 100%; height: 100%; object-fit: cover;">
+        <div class="book-cover-overlay"><span>View Details →</span></div>
+      </div>
+      <div class="book-info">
+        <h4>Into the Wild Ink</h4>
+        <p class="author">by James Okafor</p>
+        <span class="genre">Nature & Travel</span>
+      </div>
+    </div>
+    <div class="book-card reveal" style="transition-delay:0.15s">
+      <div class="book-cover book-cover-3">
+        <img src="webp7.avif" alt="Dark Horizons Cover" style="width: 100%; height: 100%; object-fit: cover;">
+        <div class="book-cover-overlay"><span>View Details →</span></div>
+      </div>
+      <div class="book-info">
+        <h4>Dark Horizons</h4>
+        <p class="author">by Priya Nair</p>
+        <span class="genre">Thriller</span>
+      </div>
+    </div>
+    <div class="book-card reveal" style="transition-delay:0.2s">
+      <div class="book-cover book-cover-4">
+        <img src="webp8.avif" alt="Violet Hours Cover" style="width: 100%; height: 100%; object-fit: cover;">
+        <div class="book-cover-overlay"><span>View Details →</span></div>
+      </div>
+      <div class="book-info">
+        <h4>Violet Hours</h4>
+        <p class="author">by Sophie Laurent</p>
+        <span class="genre">Poetry</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-brand-link">
+        <span class="logo-text" style="font-family:var(--font-display)">Stackly Press</span>
+      </a>
+      <p>An independent publishing house dedicated to amplifying authentic voices and crafting literary legacies since 1989. Stories matter — let us help yours be heard.</p>
+      <div class="footer-socials">
+        <a href="404.html" class="social-btn" title="Twitter/X">𝕏</a>
+        <a href="404.html" class="social-btn" title="Instagram">◉</a>
+        <a href="404.html" class="social-btn" title="Facebook">f</a>
+        <a href="404.html" class="social-btn" title="LinkedIn">in</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="404.html">Awards</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="404.html">Editing</a></li>
+        <li><a href="404.html">Cover Design</a></li>
+        <li><a href="404.html">Distribution</a></li>
+        <li><a href="404.html">Marketing</a></li>
+        <li><a href="404.html">Audiobooks</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col footer-newsletter">
+      <h4>Newsletter</h4>
+      <p>Stay updated with our latest publications, author events, and submission windows.</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Your email" required />
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 Folio Press. All rights reserved.</span>
+    <div class="footer-bottom-links">
+      <a href="404.html">Privacy Policy</a>
+      <a href="404.html">Terms of Use</a>
+      <a href="404.html">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

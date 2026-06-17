@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login — Folio Press</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background: var(--cream);
+    }
+    
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      margin-top: 80px;
+    }
+
+    .login-wrapper {
+      width: 100%;
+      max-width: 450px;
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 3rem 2.5rem;
+      box-shadow: 0 10px 40px rgba(26, 18, 9, 0.08);
+      animation: fadeUp 0.6s 0.2s both;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .login-header h1 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .login-header p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .form-group {
+      margin-bottom: 1.75rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: var(--cream);
+      transition: all var(--transition);
+      box-sizing: border-box;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(200, 146, 42, 0.1);
+      background: var(--cream);
+    }
+
+    .form-group input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .remember-forgot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .remember-forgot label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0;
+      cursor: pointer;
+      font-weight: 400;
+    }
+
+    .remember-forgot input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: var(--gold);
+    }
+
+    .remember-forgot a {
+      color: var(--gold);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .remember-forgot a:hover {
+      color: var(--gold-light);
+    }
+
+    .login-button {
+      width: 100%;
+      padding: 14px;
+      background: var(--gold);
+      color: var(--cream);
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      margin-bottom: 1rem;
+    }
+
+    .login-button:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(200, 146, 42, 0.3);
+    }
+
+    .login-button:active {
+      transform: translateY(0);
+    }
+
+    .signup-link {
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .signup-link a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color var(--transition);
+    }
+
+    .signup-link a:hover {
+      color: var(--gold-light);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2rem 0;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .social-login {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-btn {
+      padding: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--cream);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--ink);
+      transition: all var(--transition);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .social-btn:hover {
+      border-color: var(--gold);
+      background: rgba(200, 146, 42, 0.05);
+      transform: translateY(-2px);
+    }
+
+    .role-selector {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .role-option {
+      flex: 1;
+      padding: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--cream);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      transition: all var(--transition);
+      text-align: center;
+    }
+
+    .role-option:hover {
+      border-color: var(--gold);
+    }
+
+    .role-option.active {
+      border-color: var(--gold);
+      background: rgba(200, 146, 42, 0.1);
+      color: var(--gold);
+    }
+
+    @media (max-width: 560px) {
+      .login-wrapper {
+        padding: 2rem 1.5rem;
+      }
+
+      .login-header h1 {
+        font-size: 1.5rem;
+      }
+
+      .remember-forgot {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .social-login {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loader">
+  <div class="loader-text">Folio Press</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- Cursor Glow -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- Back to Top -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ══ NAVBAR ══ -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-img-box"><img src="logo (1).webp" alt="Stackly Press Logo"></div>
+    <div>
+      <span class="logo-text">stackly Press</span>
+      <span class="logo-sub">Book Publishing</span>
+    </div>
+  </a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══ LOGIN SECTION ══ -->
+<div class="login-container">
+  <div class="login-wrapper">
+    <div class="login-header">
+      <h1>Welcome Back</h1>
+      <p>Access your author dashboard and manage your books</p>
+    </div>
+
+    <!-- Role Selector -->
+    <div class="role-selector">
+      <button class="role-option active" onclick="selectRole(this, 'author')">👤 Author</button>
+      <button class="role-option" onclick="selectRole(this, 'publisher')">🏢 Publisher</button>
+    </div>
+
+    <!-- Login Form -->
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="your@email.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required>
+      </div>
+
+      <div class="remember-forgot">
+        <label>
+          <input type="checkbox" name="remember" id="remember">
+          <span>Remember me</span>
+        </label>
+        <a href="#forgot-password">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="login-button">Sign In</button>
+    </form>
+
+    <div class="signup-link">
+      Don't have an account? <a href="#signup">Create one</a>
+    </div>
+
+    <div class="divider">or</div>
+
+    <div class="social-login">
+      <button class="social-btn" onclick="socialLogin('google')">
+        <span>🔍</span> Google
+      </button>
+      <button class="social-btn" onclick="socialLogin('github')">
+        <span>💻</span> GitHub
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-brand-link">
+        <span class="logo-text" style="font-family:var(--font-display)">Stackly Press</span>
+      </a>
+      <p>An independent publishing house dedicated to amplifying authentic voices and crafting literary legacies since 1989. Stories matter — let us help yours be heard.</p>
+      <div class="footer-socials">
+        <a href="404.html" class="social-btn" title="Twitter/X">𝕏</a>
+        <a href="404.html" class="social-btn" title="Instagram">◉</a>
+        <a href="404.html" class="social-btn" title="Facebook">f</a>
+        <a href="404.html" class="social-btn" title="LinkedIn">in</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="404.html">Awards</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="404.html">Editing</a></li>
+        <li><a href="404.html">Cover Design</a></li>
+        <li><a href="404.html">Distribution</a></li>
+        <li><a href="404.html">Marketing</a></li>
+        <li><a href="404.html">Audiobooks</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col footer-newsletter">
+      <h4>Newsletter</h4>
+      <p>Stay updated with our latest publications, author events, and submission windows.</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Your email" required />
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 Folio Press. All rights reserved.</span>
+    <div class="footer-bottom-links">
+      <a href="404.html">Privacy Policy</a>
+      <a href="404.html">Terms of Use</a>
+      <a href="404.html">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  // Role Selection
+  function selectRole(element, role) {
+    document.querySelectorAll('.role-option').forEach(el => {
+      el.classList.remove('active');
+    });
+    element.classList.add('active');
+    document.getElementById('loginForm').dataset.role = role;
+  }
+
+  // Handle Login
+  function handleLogin(e) {
+    e.preventDefault();
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const remember = document.getElementById('remember').checked;
+    const role = document.getElementById('loginForm').dataset.role || 'author';
+
+    // Show success message
+    const button = e.target.querySelector('.login-button');
+    const originalText = button.textContent;
+    button.textContent = 'Signing in...';
+    button.disabled = true;
+
+    setTimeout(() => {
+      button.textContent = 'Signed in ✓';
+      button.style.background = 'var(--sage)';
+      
+      setTimeout(() => {
+        alert(`Welcome back!\nLogged in as: ${email}\nRole: ${role}`);
+        // In a real app, redirect to dashboard
+        window.location.href = 'index.html';
+      }, 800);
+    }, 1200);
+  }
+
+  // Social Login
+  function socialLogin(provider) {
+    alert(`Social login via ${provider.toUpperCase()} coming soon!`);
+  }
+</script>
+</body>
+</html>

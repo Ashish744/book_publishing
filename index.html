@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Stackly Press — Book Publishing</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loader">
+  <div class="loader-text">Stackly Press</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- Cursor Glow -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- Back to Top -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ══ NAVBAR ══ -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-img-box"><img src="logo (1).webp" alt="Stackly Press Logo"></div>
+    <div>
+      <span class="logo-text">Stackly Press</span>
+      <span class="logo-sub">Book Publishing</span>
+    </div>
+  </a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="login.html" class="btn-login">Login</a></li>
+  </ul>
+
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="inkdrop"></div>
+    <div class="inkdrop"></div>
+    <div class="inkdrop"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow"><span></span>Independent Publishing House<span></span></p>
+    <h1 class="hero-headline">
+      Every Story<br>Deserves to<br>Be <em>Published</em>
+    </h1>
+    <p class="hero-sub">
+      We partner with authors at every stage — from raw manuscript to bookstore shelf — delivering editorial excellence and creative vision to stories that matter.
+    </p>
+    <div class="hero-cta">
+      <a href="404.html" class="btn-primary"><span>Explore Services</span></a>
+      <a href="404.html" class="btn-outline">Submit Manuscript</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">2,400+</span>
+        <span class="stat-label">Books Published</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">180+</span>
+        <span class="stat-label">Authors</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">35 yrs</span>
+        <span class="stat-label">Experience</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="orbit-ring"><div class="orbit-dot"></div></div>
+    <div class="book-stack">
+      <div class="book book-3">
+        <div class="book-spine"><span>FOLIO</span></div>
+        <div class="book-img-placeholder">
+          <div class="ph-icon"></div>
+          <span>Book Cover</span>
+        </div>
+        <div class="book-title-on">Dark Horizons</div>
+      </div>
+      <div class="book book-1">
+        <div class="book-spine"><span>PRESS</span></div>
+        <div class="book-img-placeholder">
+          <div class="ph-icon"></div>
+          <span>Book Cover</span>
+        </div>
+        <div class="book-title-on">The Gilded Page</div>
+      </div>
+      <div class="book book-2">
+        <div class="book-spine"><span>2024</span></div>
+        <div class="book-img-placeholder">
+          <div class="ph-icon"></div>
+          <span>Book Cover</span>
+        </div>
+        <div class="book-title-on">Into the Wild Ink</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-wheel"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ══ MARQUEE ══ -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item">Editorial Excellence</span>
+    <span class="marquee-item">Award-Winning Design</span>
+    <span class="marquee-item">Global Distribution</span>
+    <span class="marquee-item">Author Partnerships</span>
+    <span class="marquee-item">Manuscript Review</span>
+    <span class="marquee-item">Print & Digital</span>
+    <span class="marquee-item">Marketing & PR</span>
+    <span class="marquee-item">Literary Agents</span>
+    <span class="marquee-item">Editorial Excellence</span>
+    <span class="marquee-item">Award-Winning Design</span>
+    <span class="marquee-item">Global Distribution</span>
+    <span class="marquee-item">Author Partnerships</span>
+    <span class="marquee-item">Manuscript Review</span>
+    <span class="marquee-item">Print & Digital</span>
+    <span class="marquee-item">Marketing & PR</span>
+    <span class="marquee-item">Literary Agents</span>
+  </div>
+</div>
+
+<!-- ══ FEATURED BOOKS ══ -->
+<section id="books">
+  <div class="books-header reveal">
+    <p class="section-eyebrow">Our Catalogue</p>
+    <h2 class="section-heading">Recently <em>Published</em></h2>
+  </div>
+  <div class="books-grid">
+    <div class="book-card reveal" style="transition-delay:0.05s">
+      <div class="book-cover book-cover-1">
+        <img src="webp3.avif" alt="The Gilded Page Cover" style="width: 100%; height: 100%; object-fit: cover;">
+        <div class="book-cover-overlay"><span> <a href="404.html">View Details →</a></span></div>
+      </div>
+      <div class="book-info">
+        <h4>The Gilded Page</h4>
+        <p class="author">by Eleanor Marsh</p>
+        <span class="genre">Literary Fiction</span>
+      </div>
+    </div>
+    <div class="book-card reveal" style="transition-delay:0.1s">
+      <div class="book-cover book-cover-2">
+        <img src="webp4.avif" alt="Into the Wild Ink Cover" style="width: 100%; height: 100%; object-fit: cover;">
+        <div class="book-cover-overlay"><span> <a href="404.html">View Details →</a></span></div>
+      </div>
+      <div class="book-info">
+        <h4>Into the Wild Ink</h4>
+        <p class="author">by James Okafor</p>
+        <span class="genre">Nature & Travel</span>
+      </div>
+    </div>
+    <div class="book-card reveal" style="transition-delay:0.15s">
+      <div class="book-cover book-cover-3">
+        <img src="webp5.avif" alt="Dark Horizons Cover" style="width: 100%; height: 100%; object-fit: cover;">
+        <div class="book-cover-overlay"><span> <a href="404.html">View Details →</a></span></div>
+      </div>
+      <div class="book-info">
+        <h4>Dark Horizons</h4>
+        <p class="author">by Priya Nair</p>
+        <span class="genre">Thriller</span>
+      </div>
+    </div>
+    <div class="book-card reveal" style="transition-delay:0.2s">
+      <div class="book-cover book-cover-4">
+        <img src="webp3.avif" alt="Violet Hours Cover" style="width: 100%; height: 100%; object-fit: cover;">
+        <div class="book-cover-overlay"><span> <a href="404.html">View Details →</a></span></div>
+      </div>
+      <div class="book-info">
+        <h4>Violet Hours</h4>
+        <p class="author">by Sophie Laurent</p>
+        <span class="genre">Poetry</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section id="testimonials">
+  <div class="testimonials-header reveal">
+    <p class="section-eyebrow">Author Voices</p>
+    <h2 class="section-heading" style="color:var(--cream)">What Authors <em>Say</em></h2>
+    <p class="section-sub">Real words from the writers we've had the privilege of publishing.</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal" style="transition-delay:0.05s">
+      <span class="quote-mark">"</span>
+      <p>Folio Press treated my debut novel with an extraordinary level of care and attention. The editorial process was transformative — my manuscript became so much richer while remaining completely my own.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">EM</div>
+        <div class="author-info">
+          <strong>Eleanor Marsh</strong>
+          <span>Author of The Gilded Page</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal" style="transition-delay:0.1s">
+      <span class="quote-mark">"</span>
+      <p>I had pitched to a dozen publishers before Folio. The difference was immediate — they actually read my manuscript, understood what I was doing, and believed in it wholeheartedly.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">JO</div>
+        <div class="author-info">
+          <strong>James Okafor</strong>
+          <span>Author of Into the Wild Ink</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal" style="transition-delay:0.15s">
+      <span class="quote-mark">"</span>
+      <p>The marketing team at Folio Press is genuinely exceptional. My book reached audiences I never imagined possible. Six months after launch, I'm still seeing new readers discover it every week.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">PN</div>
+        <div class="author-info">
+          <strong>Priya Nair</strong>
+          <span>Author of Dark Horizons</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY CHOOSE US ══ -->
+<section id="why-us" style="padding: 8rem 10%; background: var(--cream);">
+  <div class="reveal" style="text-align: center; margin-bottom: 4rem;">
+    <p class="section-eyebrow">Our Advantage</p>
+    <h2 class="section-heading">Why Authors <em>Trust</em> Folio Press</h2>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+    <div class="reveal" style="padding: 2rem; background: var(--parchment); border-radius: 12px; border: 1px solid var(--border); transition: all var(--transition);" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 16px 40px rgba(26,18,9,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+      <div style="font-size: 2.5rem; margin-bottom: 1rem;">🏆</div>
+      <h3 style="font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--ink);">Award-Winning</h3>
+      <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">Multiple industry awards and recognition for excellence in publishing and author partnerships.</p>
+    </div>
+
+    <div class="reveal" style="padding: 2rem; background: var(--parchment); border-radius: 12px; border: 1px solid var(--border); transition: all var(--transition);" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 16px 40px rgba(26,18,9,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+      <div style="font-size: 2.5rem; margin-bottom: 1rem;">👥</div>
+      <h3 style="font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--ink);">Personal Attention</h3>
+      <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">Every author gets a dedicated team focused on bringing their unique vision to life.</p>
+    </div>
+
+    <div class="reveal" style="padding: 2rem; background: var(--parchment); border-radius: 12px; border: 1px solid var(--border); transition: all var(--transition);" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 16px 40px rgba(26,18,9,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+      <div style="font-size: 2.5rem; margin-bottom: 1rem;">💼</div>
+      <h3 style="font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--ink);">Professional Support</h3>
+      <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">End-to-end guidance from experienced publishing professionals at every stage.</p>
+    </div>
+
+    <div class="reveal" style="padding: 2rem; background: var(--parchment); border-radius: 12px; border: 1px solid var(--border); transition: all var(--transition);" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 16px 40px rgba(26,18,9,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+      <div style="font-size: 2.5rem; margin-bottom: 1rem;">🌍</div>
+      <h3 style="font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--ink);">Global Reach</h3>
+      <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">Distribute your book to 60+ countries with established retail partnerships worldwide.</p>
+    </div>
+
+    <div class="reveal" style="padding: 2rem; background: var(--parchment); border-radius: 12px; border: 1px solid var(--border); transition: all var(--transition);" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 16px 40px rgba(26,18,9,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+      <div style="font-size: 2.5rem; margin-bottom: 1rem;">📊</div>
+      <h3 style="font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--ink);">Data-Driven</h3>
+      <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">Analytics and insights to optimize your book's performance and reader engagement.</p>
+    </div>
+
+    <div class="reveal" style="padding: 2rem; background: var(--parchment); border-radius: 12px; border: 1px solid var(--border); transition: all var(--transition);" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 16px 40px rgba(26,18,9,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+      <div style="font-size: 2.5rem; margin-bottom: 1rem;">💎</div>
+      <h3 style="font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--ink);">Quality First</h3>
+      <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">Rigorous quality standards ensure your book meets international publishing benchmarks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STATISTICS ══ -->
+<section style="padding: 8rem 10%; background: var(--ink); position: relative; overflow: hidden;">
+  <div style="position: absolute; width: 500px; height: 500px; background: radial-gradient(circle, rgba(200,146,42,0.08) 0%, transparent 70%); border-radius: 50%; top: -10%; right: -5%; pointer-events: none;"></div>
+  <div style="position: absolute; width: 300px; height: 300px; background: radial-gradient(circle, rgba(232,184,75,0.06) 0%, transparent 70%); border-radius: 50%; bottom: 10%; left: -3%; pointer-events: none;"></div>
+
+  <div style="position: relative; z-index: 2;">
+    <div style="text-align: center; margin-bottom: 4rem;">
+      <p class="section-eyebrow" style="color: var(--gold);">By The Numbers</p>
+      <h2 class="section-heading" style="color: var(--cream);">Folio Press By <em>Numbers</em></h2>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; text-align: center;">
+      <div class="reveal">
+        <div style="font-family: var(--font-display); font-size: 3.5rem; font-weight: 900; color: var(--gold); margin-bottom: 0.5rem; line-height: 1;">2,400+</div>
+        <p style="font-size: 0.95rem; color: rgba(250,246,239,0.7); text-transform: uppercase; letter-spacing: 0.1em;">Books Published</p>
+      </div>
+
+      <div class="reveal" style="--delay: 0.1s;">
+        <div style="font-family: var(--font-display); font-size: 3.5rem; font-weight: 900; color: var(--gold); margin-bottom: 0.5rem; line-height: 1;">180+</div>
+        <p style="font-size: 0.95rem; color: rgba(250,246,239,0.7); text-transform: uppercase; letter-spacing: 0.1em;">Happy Authors</p>
+      </div>
+
+      <div class="reveal" style="--delay: 0.2s;">
+        <div style="font-family: var(--font-display); font-size: 3.5rem; font-weight: 900; color: var(--gold); margin-bottom: 0.5rem; line-height: 1;">35+</div>
+        <p style="font-size: 0.95rem; color: rgba(250,246,239,0.7); text-transform: uppercase; letter-spacing: 0.1em;">Years Active</p>
+      </div>
+
+      <div class="reveal" style="--delay: 0.3s;">
+        <div style="font-family: var(--font-display); font-size: 3.5rem; font-weight: 900; color: var(--gold); margin-bottom: 0.5rem; line-height: 1;">60+</div>
+        <p style="font-size: 0.95rem; color: rgba(250,246,239,0.7); text-transform: uppercase; letter-spacing: 0.1em;">Countries Reached</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SUCCESS STORIES ══ -->
+<section class="success-stories-section">
+  <div class="reveal success-stories-header">
+    <p class="section-eyebrow">Case Studies</p>
+    <h2 class="section-heading">Author <em>Success</em> Stories</h2>
+    <p class="success-stories-sub">Real transformations from debut to bestseller with Folio Press guidance and support.</p>
+  </div>
+
+  <div class="success-stories-grid">
+    <article class="reveal success-story-card">
+      <div class="success-story-top">
+        <div class="success-story-avatar">EM</div>
+        <div>
+          <strong>Eleanor Marsh</strong>
+          <span>The Gilded Page</span>
+        </div>
+      </div>
+      <p>Went from unpublished manuscript to finalist in three major literary awards. First month sales exceeded 8,000 copies.</p>
+      <div class="success-story-stars">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+    </article>
+
+    <article class="reveal success-story-card">
+      <div class="success-story-top">
+        <div class="success-story-avatar">JO</div>
+        <div>
+          <strong>James Okafor</strong>
+          <span>Into the Wild Ink</span>
+        </div>
+      </div>
+      <p>Nature memoir that became an international bestseller. Now available in 12 languages with film rights optioned.</p>
+      <div class="success-story-stars">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+    </article>
+
+    <article class="reveal success-story-card">
+      <div class="success-story-top">
+        <div class="success-story-avatar">PN</div>
+        <div>
+          <strong>Priya Nair</strong>
+          <span>Dark Horizons</span>
+        </div>
+      </div>
+      <p>Psychological thriller that became a Goodreads Choice Award winner with over 50k 5-star reviews.</p>
+      <div class="success-story-stars">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ══ BLOG/NEWS ══ -->
+<section class="blog-section">
+  <div class="reveal blog-header">
+    <p class="section-eyebrow">Latest Updates</p>
+    <h2 class="section-heading">From Our <em>Blog</em></h2>
+    <p class="blog-sub">Industry insights, author tips, and publishing trends to help you succeed.</p>
+  </div>
+
+  <div class="blog-grid">
+    <article class="reveal blog-card">
+      <div class="blog-image"><img src="webp6.avif" alt="Publishing Tips"></div>
+      <div class="blog-content">
+        <p class="blog-tag gold-tag">Publishing Tips</p>
+        <h3>10 Must-Know Tips for First-Time Authors</h3>
+        <p>Essential guidance to navigate your publishing journey from manuscript to bookshelf success.</p>
+        <a href="404.html">Read More →</a>
+      </div>
+    </article>
+
+    <article class="reveal blog-card">
+      <div class="blog-image"><img src="webp7.avif" alt="Design Trends"></div>
+      <div class="blog-content">
+        <p class="blog-tag sage-tag">Design Trends</p>
+        <h3>Book Cover Design Trends 2025</h3>
+        <p>Discover what makes a compelling cover and how to stand out in the marketplace.</p>
+        <a href="404.html" class="sage-link">Read More →</a>
+      </div>
+    </article>
+
+    <article class="reveal blog-card">
+      <div class="blog-image"><img src="webp8.avif" alt="Market Insights"></div>
+      <div class="blog-content">
+        <p class="blog-tag violet-tag">Market Insights</p>
+        <h3>Publishing Market Overview Q1 2025</h3>
+        <p>Latest statistics and trends shaping the publishing industry and reader preferences.</p>
+        <a href="404.html" class="violet-link">Read More →</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ══ CTA SECTION ══ -->
+<section style="padding: 6rem 10%; background: linear-gradient(135deg, var(--ink-mid) 0%, var(--ink) 100%); position: relative; overflow: hidden; text-align: center;">
+  <div style="position: absolute; width: 400px; height: 400px; background: radial-gradient(circle, rgba(200,146,42,0.1) 0%, transparent 70%); border-radius: 50%; top: -10%; left: -5%; pointer-events: none;"></div>
+  <div style="position: absolute; width: 300px; height: 300px; background: radial-gradient(circle, rgba(232,184,75,0.07) 0%, transparent 70%); border-radius: 50%; bottom: -5%; right: 5%; pointer-events: none;"></div>
+
+  <div style="position: relative; z-index: 2; max-width: 700px; margin: 0 auto;">
+    <h2 class="section-heading" style="color: var(--cream); margin-bottom: 1rem; animation: fadeUp 0.8s 0.2s both;">Ready to Publish <em style="color: var(--gold); font-style: italic;">Your Story?</em></h2>
+    <p style="font-size: 1.05rem; line-height: 1.75; color: rgba(250,246,239,0.7); margin-bottom: 2.5rem; animation: fadeUp 0.8s 0.3s both;">Join 180+ published authors who have transformed their manuscripts into bestsellers. Start your publishing journey today.</p>
+    
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.8s 0.4s both;">
+      <a href="404.html" class="btn-primary" style="padding: 14px 36px; text-decoration: none;"><span>Get Started</span></a>
+      <a href="404.html" class="btn-outline" style="padding: 13px 36px; text-decoration: none;"><span>Learn More</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-brand-link">
+        <span class="logo-text" style="font-family:var(--font-display)">Stackly Press</span>
+      </a>
+      <p>An independent publishing house dedicated to amplifying authentic voices and crafting literary legacies since 1989. Stories matter — let us help yours be heard.</p>
+      <div class="footer-socials">
+        <a href="404.html" class="social-btn" title="Twitter/X">𝕏</a>
+        <a href="404.html" class="social-btn" title="Instagram">◉</a>
+        <a href="404.html" class="social-btn" title="Facebook">f</a>
+        <a href="404.html" class="social-btn" title="LinkedIn">in</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Service</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="404.html">Awards</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="404.html">Editing</a></li>
+        <li><a href="404.html">Cover Design</a></li>
+        <li><a href="404.html">Distribution</a></li>
+        <li><a href="404.html">Marketing</a></li>
+        <li><a href="404.html">Audiobooks</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col footer-newsletter">
+      <h4>Newsletter</h4>
+      <p>Stay updated with our latest publications, author events, and submission windows.</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Your email" required />
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 Folio Press. All rights reserved.</span>
+    <div class="footer-bottom-links">
+      <a href="404.html">Privacy Policy</a>
+      <a href="404.html">Terms of Use</a>
+      <a href="404.html">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

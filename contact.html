@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us — Stackly Press</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-hero {
+      min-height: 60vh;
+      padding-top: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--off-white) 0%, var(--parchment) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(200,146,42,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      top: -10%;
+      right: -5%;
+      animation: float-bg 15s ease-in-out infinite;
+    }
+
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(200,146,42,0.06) 0%, transparent 70%);
+      border-radius: 50%;
+      bottom: -5%;
+      left: 5%;
+      animation: float-bg 12s ease-in-out infinite reverse;
+    }
+
+    @keyframes float-bg {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(20px, -30px); }
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 700px;
+      padding: 2rem;
+    }
+
+    .page-hero-content h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 1rem;
+      letter-spacing: -0.03em;
+      animation: fadeUp 0.8s 0.2s both;
+    }
+
+    .page-hero-content p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      animation: fadeUp 0.8s 0.4s both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Back to Top -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ══ NAVBAR ══ -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-img-box"><img src="logo (1).webp" alt="Stackly Press Logo"></div>
+    <div>
+      <span class="logo-text">Stackly Press</span>
+      <span class="logo-sub">Book Publishing</span>
+    </div>
+  </a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html#hero">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="login.html" class="btn-login">Login</a></li>
+  </ul>
+
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══ PAGE HERO ══ -->
+<div class="page-hero">
+  <div class="page-hero-content">
+    <h1>Get In <em style="color: var(--gold); font-style: italic;">Touch</em></h1>
+    <p>We're here to answer your questions and help bring your publishing dreams to life.</p>
+  </div>
+</div>
+
+<!-- ══ CONTACT SECTION ══ -->
+<section id="contact">
+  <div class="contact-info reveal-left">
+    <p class="section-eyebrow">Get In Touch</p>
+    <h2 class="section-heading">Let's <em>Publish</em><br>Your Story</h2>
+    <p class="section-sub">
+      Whether you're a first-time author or an established writer exploring new partnerships, we'd love to hear from you.
+    </p>
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div class="contact-item-text">
+          <strong>Address</strong>
+          <span>42 Publishers Row, London, EC4A 1AB</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">✉️</div>
+        <div class="contact-item-text">
+          <strong>Email</strong>
+          <span>submissions@foliopress.com</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📞</div>
+        <div class="contact-item-text">
+          <strong>Phone</strong>
+          <span>+44 (0)20 7946 0958</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">🕐</div>
+        <div class="contact-item-text">
+          <strong>Office Hours</strong>
+          <span>Mon–Fri, 9am – 6pm GMT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <form class="contact-form reveal-right" id="contactForm">
+    <h3>Send Us a Message</h3>
+    <div class="form-group">
+      <label for="fullName">Full Name</label>
+      <input type="text" id="fullName" name="fullName" placeholder="Your full name" pattern="[A-Za-z][A-Za-z\s'-]*" title="Please enter letters only" required />
+    </div>
+    <div class="form-group">
+      <label for="contactEmail">Email Address</label>
+      <input type="email" id="contactEmail" name="email" placeholder="your@email.com" required />
+    </div>
+    <div class="form-group">
+      <label for="contactMessage">Message</label>
+      <textarea id="contactMessage" name="message" placeholder="Tell us about your project, your story, or your enquiry..." required></textarea>
+    </div>
+    <button type="submit" class="btn-primary" style="width:100%"><span>Send Message →</span></button>
+  </form>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-brand-link">
+        <span class="logo-text" style="font-family:var(--font-display)">Stackly Press</span>
+      </a>
+      <p>An independent publishing house dedicated to amplifying authentic voices and crafting literary legacies since 1989. Stories matter — let us help yours be heard.</p>
+      <div class="footer-socials">
+        <a href="404.html" class="social-btn" title="Twitter/X">𝕏</a>
+        <a href="404.html" class="social-btn" title="Instagram">◉</a>
+        <a href="404.html" class="social-btn" title="Facebook">f</a>
+        <a href="404.html" class="social-btn" title="LinkedIn">in</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="404.html">Awards</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="404.html">Editing</a></li>
+        <li><a href="404.html">Cover Design</a></li>
+        <li><a href="404.html">Distribution</a></li>
+        <li><a href="404.html">Marketing</a></li>
+        <li><a href="404.html">Audiobooks</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col footer-newsletter">
+      <h4>Newsletter</h4>
+      <p>Stay updated with our latest publications, author events, and submission windows.</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Your email" required />
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 Folio Press. All rights reserved.</span>
+    <div class="footer-bottom-links">
+      <a href="404.html">Privacy Policy</a>
+      <a href="404.html">Terms of Use</a>
+      <a href="404.html">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
