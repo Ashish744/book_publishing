@@ -96,8 +96,16 @@ nav.scrolled {
 }
 .nav-links a:hover { color: var(--gold); }
 .nav-links a:hover::after { width: 100%; }
+.nav-links a.active { color: var(--gold); }
+.nav-links a.active::after { width: 100%; }
 
 .btn-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1;
+  min-height: 44px;
   padding: 9px 24px;
   border: 1.5px solid var(--gold);
   border-radius: 4px;
@@ -949,10 +957,39 @@ footer {
   border-bottom: 1px solid rgba(200,146,42,0.18);
 }
 
-.footer-brand .logo-text { color: var(--cream); font-size: 1.5rem; margin-bottom: 1rem; display: block; }
-.footer-brand p { font-size: 0.85rem; line-height: 1.75; color: rgba(250,246,239,0.45); max-width: 280px; }
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+.footer-brand-link {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 0;
+  transform: translateY(-5px);
+}
+.footer-logo {
+  width: 180px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+.footer-brand p {
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: rgba(250,246,239,0.45);
+  max-width: 420px;
+  margin: 0;
+  transform: translateY(-5px);
+}
 
-.footer-socials { display: flex; gap: 10px; margin-top: 1.5rem; }
+.footer-socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 0;
+  transform: translateY(-5px);
+}
 .social-btn {
   width: 36px; height: 36px; border-radius: 6px;
   border: 1px solid rgba(200,146,42,0.30);

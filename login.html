@@ -88,6 +88,33 @@
       color: var(--text-muted);
     }
 
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap input {
+      padding-right: 48px;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: 0;
+      color: var(--text-muted);
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .field-message {
+      min-height: 1rem;
+      margin: 0.45rem 0 0;
+      font-size: 0.8rem;
+      color: #b42318;
+    }
+
     .remember-forgot {
       display: flex;
       justify-content: space-between;
@@ -188,10 +215,13 @@
       grid-template-columns: 1fr 1fr;
       gap: 1rem;
       margin-top: 1.5rem;
+      align-items: stretch;
     }
 
-    .social-btn {
-      padding: 11px;
+    .social-login .social-btn {
+      width: 100%;
+      min-height: 50px;
+      padding: 11px 14px;
       border: 1.5px solid var(--border);
       background: var(--cream);
       border-radius: 8px;
@@ -205,12 +235,25 @@
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
+      text-align: center;
     }
 
-    .social-btn:hover {
+    .social-login .social-btn:hover {
       border-color: var(--gold);
       background: rgba(200, 146, 42, 0.05);
       transform: translateY(-2px);
+    }
+
+    .social-login .social-icon {
+      width: 22px;
+      min-width: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+      font-family: var(--font-body);
     }
 
     .role-selector {
@@ -267,7 +310,7 @@
 
 <!-- Loading Screen -->
 <div id="loader">
-  <div class="loader-text">Folio Press</div>
+  <div class="loader-text">Stackly Press</div>
   <div class="loader-bar"><div class="loader-fill"></div></div>
 </div>
 
@@ -282,7 +325,7 @@
   <a href="index.html" class="nav-logo">
     <div class="logo-img-box"><img src="logo (1).webp" alt="Stackly Press Logo"></div>
     <div>
-      <span class="logo-text">stackly Press</span>
+      <span class="logo-text">Stackly Press</span>
       <span class="logo-sub">Book Publishing</span>
     </div>
   </a>
@@ -317,12 +360,17 @@
     <form id="loginForm" onsubmit="handleLogin(event)">
       <div class="form-group">
         <label for="email">Email Address</label>
-        <input type="email" id="email" name="email" placeholder="your@email.com" required>
+        <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email" required>
+        <p class="field-message" id="emailError"></p>
       </div>
 
       <div class="form-group">
         <label for="password">Password</label>
-        <input type="password" id="password" name="password" placeholder="••••••••" required>
+        <div class="password-wrap">
+          <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+          <button type="button" class="password-toggle" id="passwordToggle" aria-label="Show password">👁</button>
+        </div>
+        <p class="field-message" id="passwordError"></p>
       </div>
 
       <div class="remember-forgot">
@@ -330,25 +378,25 @@
           <input type="checkbox" name="remember" id="remember">
           <span>Remember me</span>
         </label>
-        <a href="#forgot-password">Forgot password?</a>
+        <a href="404.html">Forgot password?</a>
       </div>
 
       <button type="submit" class="login-button">Sign In</button>
     </form>
 
     <div class="signup-link">
-      Don't have an account? <a href="#signup">Create one</a>
+      Don't have an account? <a href="signup.html">Create one</a>
     </div>
 
     <div class="divider">or</div>
 
     <div class="social-login">
-      <button class="social-btn" onclick="socialLogin('google')">
-        <span>🔍</span> Google
-      </button>
-      <button class="social-btn" onclick="socialLogin('github')">
-        <span>💻</span> GitHub
-      </button>
+      <a class="social-btn" href="404.html">
+        <span class="social-icon">G</span> Google
+      </a>
+      <a class="social-btn" href="404.html">
+        <span class="social-icon">GH</span> GitHub
+      </a>
     </div>
   </div>
 </div>
@@ -358,9 +406,9 @@
   <div class="footer-top">
     <div class="footer-brand">
       <a href="index.html" class="footer-brand-link">
-        <span class="logo-text" style="font-family:var(--font-display)">Stackly Press</span>
+        <img src="logo (1).webp" alt="Stackly Press Logo" class="footer-logo">
       </a>
-      <p>An independent publishing house dedicated to amplifying authentic voices and crafting literary legacies since 1989. Stories matter — let us help yours be heard.</p>
+      <p>An independent publishing house dedicated to amplifying authentic voices and crafting — let us help yours be heard.</p>
       <div class="footer-socials">
         <a href="404.html" class="social-btn" title="Twitter/X">𝕏</a>
         <a href="404.html" class="social-btn" title="Instagram">◉</a>
@@ -413,7 +461,12 @@
 
 <script src="script.js"></script>
 <script>
-  // Role Selection
+  const emailInput = document.getElementById('email');
+  const passwordInput = document.getElementById('password');
+  const emailError = document.getElementById('emailError');
+  const passwordError = document.getElementById('passwordError');
+  const passwordToggle = document.getElementById('passwordToggle');
+
   function selectRole(element, role) {
     document.querySelectorAll('.role-option').forEach(el => {
       el.classList.remove('active');
@@ -422,36 +475,70 @@
     document.getElementById('loginForm').dataset.role = role;
   }
 
-  // Handle Login
+  function validateEmail(value) {
+    const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!value.trim()) {
+      return 'Email is required.';
+    }
+    if (!pattern.test(value)) {
+      return 'Please enter a valid email format.';
+    }
+    return '';
+  }
+
+  function validatePassword(value) {
+    if (!value) {
+      return 'Password is required.';
+    }
+    if (value.length < 8) {
+      return 'Password must be at least 8 characters.';
+    }
+    return '';
+  }
+
   function handleLogin(e) {
     e.preventDefault();
-    const email = document.getElementById('email').value;
-    const password = document.getElementById('password').value;
-    const remember = document.getElementById('remember').checked;
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
     const role = document.getElementById('loginForm').dataset.role || 'author';
 
-    // Show success message
+    const emailMsg = validateEmail(email);
+    const passwordMsg = validatePassword(password);
+
+    emailError.textContent = emailMsg;
+    passwordError.textContent = passwordMsg;
+
+    if (emailMsg || passwordMsg) {
+      return;
+    }
+
     const button = e.target.querySelector('.login-button');
-    const originalText = button.textContent;
     button.textContent = 'Signing in...';
     button.disabled = true;
 
     setTimeout(() => {
       button.textContent = 'Signed in ✓';
       button.style.background = 'var(--sage)';
-      
       setTimeout(() => {
-        alert(`Welcome back!\nLogged in as: ${email}\nRole: ${role}`);
-        // In a real app, redirect to dashboard
-        window.location.href = 'index.html';
-      }, 800);
-    }, 1200);
+        window.location.href = 'dashboard.html';
+      }, 600);
+    }, 900);
   }
 
-  // Social Login
-  function socialLogin(provider) {
-    alert(`Social login via ${provider.toUpperCase()} coming soon!`);
-  }
+  passwordToggle.addEventListener('click', () => {
+    const isPassword = passwordInput.type === 'password';
+    passwordInput.type = isPassword ? 'text' : 'password';
+    passwordToggle.textContent = isPassword ? '🙈' : '👁';
+  });
+
+  emailInput.addEventListener('input', () => {
+    emailError.textContent = validateEmail(emailInput.value.trim());
+  });
+
+  passwordInput.addEventListener('input', () => {
+    passwordError.textContent = validatePassword(passwordInput.value);
+  });
 </script>
 </body>
 </html>

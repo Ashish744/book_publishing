@@ -1,6 +1,6 @@
 /* ── Loader ── */
 const loader = document.getElementById('loader');
-if (loader) {
+if (loader && loader.classList) {
   window.addEventListener('load', () => {
     setTimeout(() => { loader.classList.add('done'); }, 1900);
   });
@@ -74,17 +74,53 @@ function spawnParticle() {
 setInterval(spawnParticle, 1200);
 
 /* ── Active nav link highlight ── */
-const sections = document.querySelectorAll('section[id]');
-window.addEventListener('scroll', () => {
-  let current = '';
-  sections.forEach(s => {
-    if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
+const navMenuLinks = document.querySelectorAll('.nav-links a:not(.btn-login)');
+
+function setActiveNavLink(link) {
+  navMenuLinks.forEach(item => {
+    const isActive = item === link;
+    item.classList.toggle('active', isActive);
+    item.style.color = isActive ? 'var(--gold)' : '';
   });
-  document.querySelectorAll('.nav-links a').forEach(a => {
-    a.style.color = '';
-    if (a.getAttribute('href') === '#' + current) a.style.color = 'var(--gold)';
+}
+
+function updateNavHighlight() {
+  if (!navMenuLinks.length) return;
+
+  const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+  let activeLink = null;
+
+  navMenuLinks.forEach(link => {
+    const href = link.getAttribute('href') || '';
+    const isCurrentPage = href === currentPath || href === './' || href === '/';
+    if (isCurrentPage) {
+      activeLink = link;
+    }
+  });
+
+  if (!activeLink) {
+    activeLink = Array.from(navMenuLinks).find(link => {
+      const href = link.getAttribute('href') || '';
+      return href === 'index.html' && currentPath === 'index.html';
+    });
+  }
+
+  navMenuLinks.forEach(link => {
+    const isActive = link === activeLink;
+    link.classList.toggle('active', isActive);
+    link.style.color = isActive ? 'var(--gold)' : '';
+  });
+}
+
+navMenuLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    setActiveNavLink(link);
   });
 });
+
+window.addEventListener('scroll', updateNavHighlight);
+window.addEventListener('hashchange', updateNavHighlight);
+updateNavHighlight();
 
 /* ── Typewriter cycling headline ── */
 const words = ['Published', 'Celebrated', 'Discovered', 'Remembered'];
@@ -108,14 +144,41 @@ if (target) setTimeout(typeIt, 2200);
 /* ── Contact form validation and feedback ── */
 const contactForm = document.getElementById('contactForm');
 const fullNameInput = document.getElementById('fullName');
+const contactEmailInput = document.getElementById('contactEmail');
+const emailPattern = /^(?!.*\.\.)[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]{2,})+$/;
+
+function isValidEmail(value) {
+  return emailPattern.test(value.trim());
+}
+
+function setEmailError(input, message = 'Please enter a valid email format (e.g. name@example.com).') {
+  if (!input) return;
+  input.setCustomValidity(message);
+}
 
 if (contactForm && fullNameInput) {
   fullNameInput.addEventListener('input', () => {
     fullNameInput.value = fullNameInput.value.replace(/[^A-Za-z\s'-]/g, '');
   });
 
+  if (contactEmailInput) {
+    contactEmailInput.addEventListener('input', () => {
+      if (contactEmailInput.value.trim() && !isValidEmail(contactEmailInput.value)) {
+        setEmailError(contactEmailInput);
+      } else {
+        contactEmailInput.setCustomValidity('');
+      }
+    });
+  }
+
   contactForm.addEventListener('submit', (e) => {
     e.preventDefault();
+
+    if (contactEmailInput && !isValidEmail(contactEmailInput.value)) {
+      setEmailError(contactEmailInput);
+      contactEmailInput.reportValidity();
+      return;
+    }
 
     if (!contactForm.checkValidity()) {
       contactForm.reportValidity();
@@ -140,11 +203,24 @@ document.querySelectorAll('.newsletter-form').forEach(form => {
   const input = form.querySelector('input[type="email"]');
   const button = form.querySelector('button');
 
+  if (input) {
+    input.addEventListener('input', () => {
+      if (input.value.trim() && !isValidEmail(input.value)) {
+        setEmailError(input);
+      } else {
+        input.setCustomValidity('');
+      }
+    });
+  }
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
 
-    if (!input.checkValidity()) {
-      input.reportValidity();
+    if (!input || !isValidEmail(input.value)) {
+      if (input) {
+        setEmailError(input);
+        input.reportValidity();
+      }
       return;
     }
 
